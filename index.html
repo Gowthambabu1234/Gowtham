@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitti | Intelligent Living & Future Tech Store</title>
+    <meta name="description" content="Shop the future today. Chitti offers premium augmented reality glasses, biometric smartwatches, holographic home hubs, and desktop AI companions.">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="main-header">
+        <div class="container">
+            <div class="logo" id="logo-home">
+                <i data-lucide="cpu"></i>
+                <span>CHITTI</span>
+            </div>
+            
+            <nav id="nav-links">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#catalog" class="nav-link">Shop</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="Search future tech...">
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i data-lucide="sun" id="theme-icon-light" style="display: none;"></i>
+                    <i data-lucide="moon" id="theme-icon-dark"></i>
+                </button>
+                
+                <!-- Wishlist Button -->
+                <button class="icon-btn" id="wishlist-btn" title="Wishlist" aria-label="View Wishlist">
+                    <i data-lucide="heart"></i>
+                    <span class="badge-count" id="wishlist-count">0</span>
+                </button>
+                
+                <!-- Cart Button -->
+                <button class="icon-btn" id="cart-btn" title="Shopping Cart" aria-label="View Shopping Cart">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="badge-count" id="cart-count">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="icon-btn menu-btn" id="mobile-menu-btn" title="Menu" aria-label="Toggle Navigation Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">Next Gen Intelligence</span>
+                <h1 style="margin-top: 12px;">Intelligent Living, <br><span class="gradient-text">Redefined.</span></h1>
+                <p>Welcome to Chitti, the ultimate gateway to futuristic lifestyle products. Discover sleek augmented reality headsets, automated home cores, and advanced companion robots built to empower your daily routine.</p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="glow-btn">Explore Shop <i data-lucide="arrow-right"></i></a>
+                    <a href="#about" class="tech-btn">How it Works</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-img-wrapper">
+                    <!-- High-quality generated hero image -->
+                    <img src="assets/chitti_hero.png" alt="Futuristic smart home dashboard" id="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="features-bar" id="features">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>Orbital Shipping</h4>
+                    <p>Free global shipping in 2 days</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>Quantum Security</h4>
+                    <p>Fully encrypted transactions</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i data-lucide="message-square"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>24/7 Bot Assistant</h4>
+                    <p>Smart support by Chitti Bot</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i data-lucide="refresh-cw"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>Lifetime Returns</h4>
+                    <p>Hassle-free dynamic returns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section" id="catalog">
+        <div class="container">
+            <div class="catalog-header">
+                <div class="catalog-title">
+                    <h2>Catalog of <span class="gradient-text">Tomorrow</span></h2>
+                    <p style="color: var(--text-secondary); max-width: 500px;">Filter and sort through smart gadgets, neural wearables, and automated AI helpers designed to integrate seamlessly into your life.</p>
+                </div>
+                
+                <div class="catalog-controls">
+                    <div class="category-tabs" id="category-tabs">
+                        <button class="tab-btn active" data-category="all">All Tech</button>
+                        <button class="tab-btn" data-category="wearables">Wearables</button>
+                        <button class="tab-btn" data-category="smart-home">Smart Home</button>
+                        <button class="tab-btn" data-category="companions">Companions</button>
+                    </div>
+                    
+                    <div class="sort-container">
+                        <label for="sort-select">Sort by</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="featured">Featured Tech</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be generated here dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="drawer-backdrop" id="cart-drawer-backdrop">
+        <div class="cart-drawer glassmorphism" id="cart-drawer">
+            <div class="drawer-header">
+                <h3><i data-lucide="shopping-bag" class="gradient-text"></i> Shopping Cart</h3>
+                <button class="close-drawer" id="close-cart-drawer" aria-label="Close Shopping Cart">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="drawer-body" id="cart-drawer-body">
+                <!-- Dynamic Cart Items Rendered Here -->
+            </div>
+            
+            <div class="drawer-footer">
+                <div class="coupon-container">
+                    <input type="text" id="coupon-input" placeholder="Promo code (e.g. CHITTI20)">
+                    <button id="apply-coupon-btn">Apply</button>
+                </div>
+                <div id="coupon-status" class="coupon-status"></div>
+                
+                <div class="bill-summary">
+                    <div class="bill-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="bill-row discount" id="discount-row" style="display: none;">
+                        <span>Discount (Promo)</span>
+                        <span id="cart-discount">-$0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Shipping</span>
+                        <span id="cart-shipping">$0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Quantum Tax (8%)</span>
+                        <span id="cart-tax">$0.00</span>
+                    </div>
+                    <div class="bill-row total">
+                        <span>Total Price</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                </div>
+                
+                <button class="glow-btn checkout-btn" id="proceed-checkout-btn">
+                    Proceed to Secure Checkout <i data-lucide="lock"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal-backdrop" id="details-modal-backdrop">
+        <div class="modal-wrapper product-modal glassmorphism" id="product-details-modal">
+            <button class="close-modal" id="close-details-modal" aria-label="Close Product Details">
+                <i data-lucide="x"></i>
+            </button>
+            
+            <div class="detail-grid">
+                <div class="detail-gallery">
+                    <div class="detail-img-main">
+                        <img src="" alt="" id="modal-product-image">
+                    </div>
+                </div>
+                
+                <div class="detail-info">
+                    <span class="badge" id="modal-product-badge">New tech</span>
+                    <h2 class="detail-title" id="modal-product-title">Product Title</h2>
+                    
+                    <div class="detail-rating">
+                        <span class="stars" id="modal-product-stars">
+                            <!-- JS stars -->
+                        </span>
+                        <span class="rating-count" id="modal-product-rating-count">(0 reviews)</span>
+                    </div>
+                    
+                    <div class="detail-price" id="modal-product-price">$0.00</div>
+                    <p class="detail-desc" id="modal-product-desc">Product detailed description goes here.</p>
+                    
+                    <div class="detail-specs">
+                        <h4>Technical Specifications</h4>
+                        <div class="specs-list" id="modal-product-specs">
+                            <!-- JS specifications -->
+                        </div>
+                    </div>
+                    
+                    <div class="detail-actions">
+                        <div class="qty-controls">
+                            <button class="qty-btn" id="modal-qty-minus"><i data-lucide="minus"></i></button>
+                            <span class="qty-num" id="modal-qty-num">1</span>
+                            <button class="qty-btn" id="modal-qty-plus"><i data-lucide="plus"></i></button>
+                        </div>
+                        <button class="glow-btn add-cart-btn-large" id="modal-add-cart-btn">
+                            Add to Cart <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-backdrop" id="checkout-modal-backdrop">
+        <div class="modal-wrapper checkout-modal glassmorphism" id="checkout-modal">
+            <button class="close-modal" id="close-checkout-modal" aria-label="Close Checkout">
+                <i data-lucide="x"></i>
+            </button>
+            
+            <!-- Checkout Input Screen -->
+            <div class="checkout-grid" id="checkout-form-screen">
+                <div class="checkout-form-section">
+                    <h3><i data-lucide="credit-card" class="gradient-text"></i> Secure Checkout</h3>
+                    
+                    <form id="checkout-billing-form">
+                        <!-- Shipping Section -->
+                        <h4 style="margin-bottom: 16px; border-bottom: 1px solid var(--border-glass); padding-bottom: 6px; font-size: 0.95rem;">Shipping Address</h4>
+                        <div class="form-group">
+                            <label for="shipping-name">Full Name</label>
+                            <input type="text" id="shipping-name" required placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="shipping-address">Street Address</label>
+                            <input type="text" id="shipping-address" required placeholder="101 Quantum Drive">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="shipping-city">City</label>
+                                <input type="text" id="shipping-city" required placeholder="Neo City">
+                            </div>
+                            <div class="form-group">
+                                <label for="shipping-zip">Zip Code</label>
+                                <input type="text" id="shipping-zip" required placeholder="90001">
+                            </div>
+                        </div>
+                        
+                        <!-- Billing Section -->
+                        <h4 style="margin: 24px 0 16px; border-bottom: 1px solid var(--border-glass); padding-bottom: 6px; font-size: 0.95rem;">Payment Method</h4>
+                        
+                        <div class="form-group">
+                            <label for="card-holder-name">Name on Card</label>
+                            <input type="text" id="card-holder-name" required placeholder="JOHN DOE">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" required placeholder="4111 2222 3333 4444" maxlength="19">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry">Expiry Date</label>
+                                <input type="text" id="card-expiry" required placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv">CVV</label>
+                                <input type="password" id="card-cvv" required placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="glow-btn" style="width: 100%; justify-content: center; margin-top: 10px;">
+                            Authorize Secure Payment <i data-lucide="check-circle-2"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card-preview-section">
+                    <!-- Live Updating Neon Card -->
+                    <div class="credit-card">
+                        <div class="card-header">
+                            <div class="card-chip"></div>
+                            <span class="card-type">Chitti Pay</span>
+                        </div>
+                        <div class="card-number-display" id="cc-num-display">•••• •••• •••• ••••</div>
+                        <div class="card-footer-info">
+                            <div>
+                                <div style="font-size: 0.55rem; color: rgba(255,255,255,0.7); text-transform: uppercase;">Card Holder</div>
+                                <div class="card-holder-display" id="cc-name-display">JOHN DOE</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 0.55rem; color: rgba(255,255,255,0.7); text-transform: uppercase;">Expires</div>
+                                <div class="card-expiry-display" id="cc-expiry-display">MM/YY</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Checkout Pricing Summary -->
+                    <div class="checkout-summary">
+                        <h4>Order Details</h4>
+                        <div class="bill-summary" style="margin-bottom: 0;">
+                            <div class="bill-row">
+                                <span>Cart Subtotal</span>
+                                <span id="checkout-subtotal">$0.00</span>
+                            </div>
+                            <div class="bill-row discount" id="checkout-discount-row" style="display: none;">
+                                <span>Discounts</span>
+                                <span id="checkout-discount">-$0.00</span>
+                            </div>
+                            <div class="bill-row">
+                                <span>Shipping Fees</span>
+                                <span id="checkout-shipping">$0.00</span>
+                            </div>
+                            <div class="bill-row">
+                                <span>Taxes (8%)</span>
+                                <span id="checkout-tax">$0.00</span>
+                            </div>
+                            <div class="bill-row total-row">
+                                <span>Total Billing</span>
+                                <span id="checkout-total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Success Confirmation Screen -->
+            <div class="order-success-container" id="checkout-success-screen" style="display: none;">
+                <div class="success-icon">
+                    <i data-lucide="check"></i>
+                </div>
+                <h3>Order Authorized!</h3>
+                <p>Thank you for choosing Chitti. Your order has been registered securely on our digital ledger.</p>
+                
+                <div class="receipt-card">
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Tracking Number</span>
+                        <span id="receipt-track-num" style="font-family: monospace; font-weight: 600; color: var(--accent-cyan);">CH-XXXXXX</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Customer</span>
+                        <span id="receipt-customer-name">John Doe</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Delivery Address</span>
+                        <span id="receipt-address">101 Quantum Drive</span>
+                    </div>
+                    <div class="receipt-divider"></div>
+                    <div class="receipt-row bold">
+                        <span>Total Paid</span>
+                        <span id="receipt-total-paid">$0.00</span>
+                    </div>
+                </div>
+                
+                <button class="tech-btn" id="success-dismiss-btn" style="margin: 0 auto;">
+                    Return to Storefront <i data-lucide="shopping-bag"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating AI Chatbot Assistant (Chitti Bot) -->
+    <div class="chatbot-container">
+        <!-- Floating chat trigger bubble -->
+        <button class="chat-trigger" id="chat-trigger" title="Chat with Chitti" aria-label="Open Chitti Chat">
+            <i data-lucide="message-square-text" id="chat-trigger-icon"></i>
+        </button>
+        
+        <!-- Chat Window -->
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-bot-avatar">
+                    <i data-lucide="bot"></i>
+                </div>
+                <div class="chat-header-info">
+                    <h4>Chitti Assistant</h4>
+                    <p>Online & Active</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-msg bot">
+                    <div class="msg-bubble">
+                        Hello! I am **Chitti**, your AI shopping companion. How can I help you navigate the technologies of tomorrow today? You can ask me about product specs, our lifetime returns, shipping speed, or secret promo codes!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Replies -->
+            <div class="chat-quick-replies">
+                <button class="quick-reply-btn" data-query="Do you have any discount codes?">Discounts?</button>
+                <button class="quick-reply-btn" data-query="How does shipping work?">Shipping info</button>
+                <button class="quick-reply-btn" data-query="Tell me about Chitti Companion.">Chitti Companion?</button>
+            </div>
+            
+            <div class="chat-input-area">
+                <input type="text" id="chat-user-input" placeholder="Ask Chitti anything...">
+                <button class="send-chat-btn" id="send-chat-btn" aria-label="Send Message">
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="about">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom: 16px;">
+                        <i data-lucide="cpu"></i>
+                        <span>CHITTI</span>
+                    </div>
+                    <p>Powering the next era of smart human-computer integration and daily smart living accessories.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" aria-label="Github"><i data-lucide="github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#catalog" data-filter="wearables">Neural Wearables</a></li>
+                        <li><a href="#catalog" data-filter="smart-home">Smart Home Cores</a></li>
+                        <li><a href="#catalog" data-filter="companions">AI Companions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4>Support Center</h4>
+                    <ul>
+                        <li><a href="#" class="bot-chat-trigger" data-question="How does shipping work?">Orbital Shipping</a></li>
+                        <li><a href="#" class="bot-chat-trigger" data-question="What is your return policy?">Returns Policy</a></li>
+                        <li><a href="#" class="bot-chat-trigger" data-question="Who can I contact for tech support?">Tech Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4>Enterprise</h4>
+                    <ul>
+                        <li><a href="#">About Chitti Inc</a></li>
+                        <li><a href="#">Security Ledger</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chitti Inc. All digital ledgers secured. Built for next-gen living.</p>
+                <div class="footer-payment-methods">
+                    <i data-lucide="credit-card" title="Credit Card"></i>
+                    <i data-lucide="shield" title="Secure Payment"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
